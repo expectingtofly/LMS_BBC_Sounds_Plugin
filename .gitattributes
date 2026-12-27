@@ -1,0 +1,6 @@
+*.html		text
+*.md		text
+*.pm		text
+*.xml		text
+CHANGELOG	text
+LICENSE		text
