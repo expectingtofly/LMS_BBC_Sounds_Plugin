@@ -1,3 +1,6 @@
+2.55.0
+Normalize volume of BBC radio via estimated ReplayGain.
+
 2.54.8
 Remove legacy JSON library.  Add option to use shorter programme descriptions. Ensure meta data update is notified on first play.
 
