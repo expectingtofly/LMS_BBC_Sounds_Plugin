@@ -49,9 +49,9 @@ use Slim::Utils::Cache;
 use Plugins::BBCSounds::M4a;
 use Plugins::BBCSounds::BBCSoundsFeeder;
 use Plugins::BBCSounds::PlayManager;
+use Plugins::BBCSounds::ReplayGain qw(getReplayGainForStation);
 use Plugins::BBCSounds::Utilities;
 use Plugins::BBCSounds::SessionManagement;
-
 
 use constant MIN_OUT    => 8192;
 use constant DATA_CHUNK => 128 * 1024;
@@ -1399,6 +1399,8 @@ sub aodSongMetaData {
 				$retMeta->{type} = $meta->{type};
 			}
 			$song->pluginData( meta  => $retMeta );
+			$song->currentTrack()->replay_gain(getReplayGainForStation($retMeta->{station}));
+
 			$cb->();		
 			
 		},
@@ -1458,6 +1460,7 @@ sub liveSongMetaData {
 						main::DEBUGLOG && $log->is_debug && $log->debug('StartNumber: ' . $props->{startNumber} . ' EndNumber : ' . $props->{endNumber} . ' Duration : ' . $props->{duration} . " Seektime : $startTime Calculated From : $currentStartNumber ");
 
 						$song->pluginData( meta  => $retMeta );
+						$song->currentTrack()->replay_gain(getReplayGainForStation($retMeta->{station}));
 						
 						$props->{urn} = $retMeta->{urn};
 
