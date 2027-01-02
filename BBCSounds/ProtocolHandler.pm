@@ -449,6 +449,28 @@ sub audioScrobblerSource {
 	return 'R';
 }
 
+sub audioScrobblerMetadata {
+	my ( $class, $client, $url, $forceCurrent ) = @_;
+
+	my $song = $forceCurrent ? $client->streamingSong() : $client->playingSong();
+	$song ||= $client->playingSong() || $client->streamingSong();
+
+	return unless $song && $song->currentTrack()->url eq $url;
+
+	my $meta = $song->pluginData('meta') || return;
+
+	# Only report metadata when a track is actually playing, not programme info
+	return unless $meta->{track};
+
+	return {
+		artist   => $meta->{artist},
+		album    => $meta->{album},
+		title    => $meta->{track},
+		duration => $meta->{duration},
+		secs     => $meta->{duration},
+	};
+}
+
 
 sub getSeekData {
 	my ( $class, $client, $song, $newtime ) = @_;
